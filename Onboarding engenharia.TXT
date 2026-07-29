@@ -1,0 +1,16 @@
+Guia de Onboarding — Time de Engenharia
+
+1. Primeira Semana
+No primeiro dia, o novo colaborador recebe um notebook configurado, acesso ao Slack, GitHub e ao ambiente de desenvolvimento local via Docker. O acesso a sistemas de produção só é liberado após a conclusão do treinamento obrigatório de segurança, que leva cerca de 2 horas e é feito na plataforma interna de LMS.
+
+2. Estrutura de Times
+A engenharia é organizada em squads multidisciplinares: Pagamentos, Contas, Risco e Plataforma. Cada squad tem um Tech Lead responsável por decisões de arquitetura e um Product Manager responsável por priorização. Squads seguem ciclos de duas semanas (sprints), com planning às segundas e retrospectiva às sextas.
+
+3. Padrões de Código e Revisão
+Todo código deve passar por pelo menos duas aprovações (code review) antes do merge na branch principal. O time utiliza a arquitetura de microsserviços, com serviços escritos majoritariamente em Go e Python. Testes automatizados devem cobrir no mínimo 80% do código novo, verificado pelo pipeline de CI antes do deploy.
+
+4. Deploy e Infraestrutura
+Deploys em produção acontecem via pipeline de CI/CD, exigindo aprovação de um Tech Lead para mudanças em serviços críticos como o de Pagamentos. A infraestrutura roda em Kubernetes na nuvem, com deploys canário liberando gradualmente para 5%, 25% e 100% do tráfego, monitorados por métricas de erro e latência.
+
+5. Suporte e Dúvidas
+Dúvidas técnicas do dia a dia devem ser feitas no canal #eng-help do Slack. Para dúvidas sobre políticas internas, segurança ou RH, o canal correto é #people-ops. O buddy (colega designado) é o primeiro ponto de contato durante os primeiros 30 dias.

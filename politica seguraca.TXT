@@ -1,0 +1,16 @@
+Política de Segurança da Informação — TriggoBank
+
+1. Autenticação e Acesso
+Todos os colaboradores devem utilizar autenticação multifator (MFA) para acessar sistemas internos. Senhas devem ter no mínimo 12 caracteres, combinando letras maiúsculas, minúsculas, números e símbolos. A troca de senha é obrigatória a cada 90 dias. Contas inativas por mais de 60 dias são automaticamente suspensas pelo time de TI.
+
+2. Classificação de Dados
+Os dados da empresa são classificados em quatro níveis: Público, Interno, Confidencial e Restrito. Dados de clientes, incluindo informações financeiras e documentos de identificação, são sempre classificados como Restrito. Apenas colaboradores com aprovação explícita do Data Protection Officer (DPO) podem acessar dados Restritos.
+
+3. Criptografia
+Todos os dados em trânsito devem usar TLS 1.3 ou superior. Dados em repouso em bancos de produção são criptografados com AES-256. Chaves de criptografia são rotacionadas a cada 180 dias e armazenadas em um serviço de gerenciamento de chaves (KMS) dedicado, nunca em código-fonte.
+
+4. Resposta a Incidentes
+Qualquer suspeita de vazamento de dados deve ser reportada ao time de Segurança em até 1 hora após a detecção. O time de Segurança tem um SLA de 4 horas para conter o incidente e 72 horas para notificar os órgãos reguladores, conforme exigido pela LGPD. Um relatório pós-incidente (postmortem) deve ser produzido em até 5 dias úteis.
+
+5. Terceiros e Fornecedores
+Fornecedores que processam dados de clientes devem passar por auditoria de segurança anual e assinar um Acordo de Processamento de Dados (DPA). Contratos com fornecedores que não atendem aos requisitos mínimos de segurança são automaticamente rescindidos.

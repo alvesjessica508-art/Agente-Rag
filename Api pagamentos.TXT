@@ -1,0 +1,16 @@
+Documentação da API de Pagamentos — TriggoBank
+
+1. Visão Geral
+A API de Pagamentos permite iniciar transferências, consultar saldos e gerenciar cobranças via PIX, boleto e cartão. Todas as requisições devem incluir um token JWT no header Authorization, obtido através do endpoint /auth/token. Tokens expiram em 15 minutos e devem ser renovados usando o refresh token.
+
+2. Limites de Taxa (Rate Limiting)
+A API impõe um limite de 100 requisições por minuto por chave de API no plano Standard, e 1000 requisições por minuto no plano Enterprise. Requisições que excedem o limite recebem o código HTTP 429 e devem ser retentadas com backoff exponencial, começando em 2 segundos.
+
+3. Endpoint de Transferência PIX
+O endpoint POST /pix/transferencias aceita um payload com chave_destino, valor e descricao. O valor máximo por transação é de R$ 50.000,00 para contas Pessoa Física e R$ 500.000,00 para contas Pessoa Jurídica, salvo limites customizados aprovados pelo time de Compliance. Transferências acima de R$ 10.000,00 passam por análise antifraude automática, que pode levar até 30 segundos.
+
+4. Webhooks
+Eventos como pagamento_confirmado, pagamento_falhou e estorno_processado são enviados via webhook para a URL configurada no painel do desenvolvedor. Webhooks têm até 3 tentativas de reenvio em caso de falha, com intervalo de 5 minutos entre elas. Recomenda-se validar a assinatura HMAC-SHA256 de cada webhook recebido.
+
+5. Ambiente de Testes (Sandbox)
+O ambiente sandbox está disponível em sandbox-api.triggobank.com e simula todas as operações sem movimentar dinheiro real. Cartões de teste com final 0000 sempre aprovam, e com final 0002 sempre recusam, permitindo testar fluxos de erro.
